@@ -482,6 +482,327 @@
         });
       }
     })();
+    <script>
+    (function () {
+      const moodMeta = {
+        sad: { label: 'Sad / Disappointed', emoji: '😔' },
+        anxious: { label: 'Anxious / Overwhelmed', emoji: '😰' },
+        numb: { label: 'Feeling Numb', emoji: '😶' },
+        something: { label: 'Something Happened', emoji: '💔' },
+        happy: { label: 'Happy / Grateful', emoji: '😊' },
+        scrolling: { label: 'Just Scrolling', emoji: '📱' }
+      };
+
+      const lettersData = {
+        sad: [
+          {
+            title: 'Even the heaviest rain stops',
+            lines: [
+              'Hey friend, I know today feels like carrying a stone inside your chest.',
+              'Disappointment hurts most when you truly hoped for something good.',
+              'Remember: Yaqub (AS) cried until his eyes turned white, and Allah never called his grief weak.',
+              'You do not have to force a smile right now to be a good Muslim.',
+              'Take tonight to rest, make one tiny honest dua, and let tomorrow breathe.',
+              'What feels like a closed door is often Allah protecting you from something unseen.'
+            ]
+          },
+          {
+            title: 'You are not failing',
+            lines: [
+              'Sometimes sadness is just exhaustion wearing a loud disguise.',
+              'Your worth is not measured by how productive or cheerful you were today.',
+              'Allah sees the quiet effort it took just to get out of bed and try.',
+              'Drink some water, sit near a window for a minute, and drop your shoulders.',
+              'With every hardship comes ease — not after a lifetime, but alongside it.',
+              'You are allowed to be a work in progress tonight.'
+            ]
+          }
+        ],
+        anxious: [
+          {
+            title: 'Slow your mind down',
+            lines: [
+              'Pause right here. Inhale for 4 seconds, hold for 4, exhale slowly for 6.',
+              'Your brain is trying to solve next month inside a single minute tonight.',
+              'You do not have to figure out the whole future before you sleep.',
+              'Hasbunallahu wa ni\'mal wakeel — Allah is enough for you in what you cannot control.',
+              'Pick just one small thing you can handle tomorrow, and leave the rest to Him.',
+              'You are safe in this exact moment.'
+            ]
+          }
+        ],
+        numb: [
+          {
+            title: 'When everything feels flat',
+            lines: [
+              'Feeling numb does not mean your heart is dead — it means it is tired.',
+              'Often numbness is the mind\'s circuit breaker when stress has been running too long.',
+              'You do not need to feel dramatic khushu right now just to belong in Islam.',
+              'Showing up quietly — even with a tired heart — still counts with Allah.',
+              'Start small: one honest "Ya Allah, I feel nothing today, please hold me."',
+              'Feeling comes back gently when you stop forcing it.'
+            ]
+          }
+        ],
+        something: [
+          {
+            title: 'After a sudden shock',
+            lines: [
+              'I am really sorry that happened. Take a second before trying to make sense of it.',
+              'You do not owe anyone an immediate reaction or a polished explanation.',
+              'Say "Inna lillahi wa inna ilayhi raji\'un" — we belong to Allah, and nothing is truly lost with Him.',
+              'Let the shock settle in your body before making big decisions tonight.',
+              'Reach out to one safe person if you do not want to sit alone.',
+              'You will get through this hour, and then the next.'
+            ]
+          }
+        ],
+        happy: [
+          {
+            title: 'Anchor this peace in shukr',
+            lines: [
+              'Alhamdulillah — pause and really feel how good this moment is.',
+              'You do not have to brace for something bad to ruin it right now.',
+              'Say a quiet "Allahumma laka al-hamd" and let gratitude lock this calm in your heart.',
+              'Good days are gifts, not accidents. Enjoy the light Allah placed in front of you.',
+              'Pass a tiny bit of that warmth to someone else today — a kind text or a smile.',
+              'May this peace stay with you longer than you expect.'
+            ]
+          }
+        ],
+        scrolling: [
+          {
+            title: 'A quiet pause from the feed',
+            lines: [
+              'You landed here instead of losing another 40 minutes to random reels — good catch.',
+              'The internet makes everyone else look effortless while hiding their 2 AM worries.',
+              'Your life is not behind schedule just because someone online moved faster.',
+              'Give your eyes a two-minute break and check in with how your chest actually feels.',
+              'Maybe read one short Prophet story below, then put the phone face down.',
+              'Peace usually starts where scrolling stops.'
+            ]
+          }
+        ]
+      };
+
+      const storiesData = [
+        { id: 'adam', name: 'Adam (AS)', category: 'Prophets', sub: '1st Prophet', body: ['Father of humanity. When he slipped, he turned back to Allah in honest repentance and was forgiven.'], lesson: 'A mistake does not end your story when you return to Allah.' },
+        { id: 'idris', name: 'Idris (AS)', category: 'Prophets', sub: '2nd Prophet', body: ['A truthful prophet raised to a high station, remembered for patience and devotion.'], lesson: 'Quiet consistency elevates a person.' },
+        { id: 'nuh', name: 'Nuh (AS)', category: 'Prophets', sub: '3rd Prophet', body: ['Called his people for 950 years with patience and built the Ark by Allah’s command.'], lesson: 'Your job is sincere effort; the outcome belongs to Allah.' },
+        { id: 'hud', name: 'Hud (AS)', category: 'Prophets', sub: '4th Prophet', body: ['Sent to the mighty people of \'Ad to remind them true security comes only from Allah.'], lesson: 'Strength without humility never lasts.' },
+        { id: 'salih', name: 'Salih (AS)', category: 'Prophets', sub: '5th Prophet', body: ['Sent to Thamud with the miraculous she-camel, urging gratitude over arrogance.'], lesson: 'Respecting Allah’s signs brings peace.' },
+        { id: 'ibrahim', name: 'Ibrahim (AS)', category: 'Prophets', sub: '6th Prophet • Khalilullah', body: ['Friend of Allah who trusted Him in the fire, which became cool and safe.'], lesson: 'Trusting Allah turns unbearable tests into safety.' },
+        { id: 'lut', name: 'Lut (AS)', category: 'Prophets', sub: '7th Prophet', body: ['Stood firm for purity and dignity even when almost everyone around him disagreed.'], lesson: 'Truth remains truth even when few walk with it.' },
+        { id: 'ismail', name: 'Ismail (AS)', category: 'Prophets', sub: '8th Prophet', body: ['Known for remarkable patience and helping Ibrahim (AS) raise the Ka\'bah.'], lesson: 'Patience builds legacies that endure.' },
+        { id: 'ishaq', name: 'Ishaq (AS)', category: 'Prophets', sub: '9th Prophet', body: ['Born as a miraculous gift to Ibrahim (AS) and Sarah in their old age.'], lesson: 'Nothing is too late when Allah wills it.' },
+        { id: 'yaqub', name: 'Yaqub (AS)', category: 'Prophets', sub: '10th Prophet', body: ['Endured decades of separation from Yusuf (AS) with beautiful patience, complaining only to Allah.'], lesson: 'You can grieve deeply and still hope in Allah.' },
+        { id: 'yusuf', name: 'Yusuf (AS)', category: 'Prophets', sub: '11th Prophet', body: ['Betrayed, thrown in a well, and imprisoned — yet kept his integrity and was raised to lead Egypt.'], lesson: 'Allah’s plan often works in the dark before you see the light.' },
+        { id: 'ayyub', name: 'Ayyub (AS)', category: 'Prophets', sub: '12th Prophet', body: ['Lost health and wealth, yet never lost his good opinion of Allah.'], lesson: 'Even a whispered dua is heard.' },
+        { id: 'shuayb', name: 'Shu\'ayb (AS)', category: 'Prophets', sub: '13th Prophet', body: ['Called Madyan back to honest trade, fairness, and worship of Allah alone.'], lesson: 'Integrity in small dealings matters deeply.' },
+        { id: 'musa', name: 'Musa (AS)', category: 'Prophets', sub: '14th Prophet • Kalimullah', body: ['Nervous about his speech, yet chosen to confront Pharaoh with Allah’s help.'], lesson: 'Fear does not disqualify you — walking forward with Allah does.' },
+        { id: 'harun', name: 'Harun (AS)', category: 'Prophets', sub: '15th Prophet', body: ['Stood beside Musa (AS) as a gentle, eloquent helper.'], lesson: 'A good companion lightens the heaviest mission.' },
+        { id: 'dhulkifl', name: 'Dhul-Kifl (AS)', category: 'Prophets', sub: '16th Prophet', body: ['Praised among the patient and righteous for honoring his commitments.'], lesson: 'Keeping your word builds quiet greatness.' },
+        { id: 'dawud', name: 'Dawud (AS)', category: 'Prophets', sub: '17th Prophet', body: ['Given wisdom, the Zabur, and a voice that echoed praise with the mountains.'], lesson: 'Combine courage with a soft heart.' },
+        { id: 'sulayman', name: 'Sulayman (AS)', category: 'Prophets', sub: '18th Prophet', body: ['Commanded a vast kingdom yet remained humble and deeply grateful.'], lesson: 'Use every blessing as a trust.' },
+        { id: 'ilyas', name: 'Ilyas (AS)', category: 'Prophets', sub: '19th Prophet', body: ['Called his people back to the worship of One God with courage.'], lesson: 'Stay rooted in truth.' },
+        { id: 'alyasa', name: 'Al-Yasa (AS)', category: 'Prophets', sub: '20th Prophet', body: ['Carried forward the message of Ilyas (AS) with steady faith.'], lesson: 'Passing on goodness keeps the torch alive.' },
+        { id: 'yunus', name: 'Yunus (AS)', category: 'Prophets', sub: '21st Prophet', body: ['Rescued from the whale after his sincere dua: "La ilaha illa Anta, subhanaka inni kuntu minaz-zalimin."'], lesson: 'No darkness is too deep for a sincere dua.' },
+        { id: 'zakariyya', name: 'Zakariyya (AS)', category: 'Prophets', sub: '22nd Prophet', body: ['Never stopped asking Allah for a righteous child, even in old age.'], lesson: 'Never stop making dua because of what looks impossible.' },
+        { id: 'yahya', name: 'Yahya (AS)', category: 'Prophets', sub: '23rd Prophet', body: ['Given wisdom in youth, known for compassion and purity.'], lesson: 'Kindness and purity are true strengths.' },
+        { id: 'isa', name: 'Isa (AS)', category: 'Prophets', sub: '24th Prophet', body: ['Born miraculously to Maryam (AS), calling people to mercy and truth.'], lesson: 'Miracles happen when you rely on Allah.' },
+        { id: 'muhammad', name: 'Muhammad ﷺ', category: 'Prophets', sub: '25th & Final Prophet', body: ['Mercy to the worlds, tested with grief and opposition, yet responded with forgiveness and wisdom.'], lesson: 'Mercy and character transform hearts.' },
+        { id: 'khalid', name: 'Khalid bin Walid', category: 'Warriors & Leaders', sub: 'Sword of Allah', body: ['Undefeated commander who stepped aside without ego when relieved of command, saying he fought for Allah — not a title.'], lesson: 'Real courage is defeating your own ego.' },
+        { id: 'salahuddin', name: 'Salahuddin Ayyubi', category: 'Warriors & Leaders', sub: 'Liberator of Jerusalem', body: ['Remembered for unmatched mercy and refusing revenge when he held power.'], lesson: 'True victory is keeping your mercy intact.' },
+        { id: 'ertugrul', name: 'Ertugrul Ghazi', category: 'Warriors & Leaders', sub: 'Pioneer of Justice', body: ['Known for defending the weak and holding fast to justice and faith.'], lesson: 'Stand firm on justice even when your circle is small.' },
+        { id: 'tariq', name: 'Tariq bin Ziyad', category: 'Warriors & Leaders', sub: 'Commander at Gibraltar', body: ['Led the crossing into Al-Andalus, opening an era of learning and civilization.'], lesson: 'Bold steps with faith open doors.' },
+        { id: 'abubakr', name: 'Abu Bakr As-Siddiq (RA)', category: 'Companions', sub: 'First Caliph', body: ['Closest friend of the Prophet ﷺ, first to believe, and calmest voice in hardship.'], lesson: 'Loyalty and steadiness are priceless.' },
+        { id: 'umar', name: 'Umar ibn Al-Khattab (RA)', category: 'Companions', sub: 'Al-Faruq', body: ['Walked Madinah at night checking on the hungry himself while leading an empire.'], lesson: 'Leadership is responsibility, not privilege.' },
+        { id: 'khadijah', name: 'Khadijah (RA)', category: 'Women of Legacy', sub: 'Mother of the Believers', body: ['Successful businesswoman and first to believe, comforting the Prophet ﷺ with unwavering confidence.'], lesson: 'One believing heart beside you steadies your world.' },
+        { id: 'aisha', name: 'Aisha (RA)', category: 'Women of Legacy', sub: 'Scholar & Teacher', body: ['Narrated over 2,200 hadith and taught law, poetry, and medicine.'], lesson: 'Curiosity and learning are deeply honored.' },
+        { id: 'fatimah', name: 'Fatimah (RA)', category: 'Women of Legacy', sub: 'Beloved Daughter', body: ['Known for modesty, patience, and gentle devotion.'], lesson: 'Dignity shines brightest in simple living.' },
+        { id: 'maryam', name: 'Maryam (AS)', category: 'Women of Legacy', sub: 'Chosen Above Women', body: ['Trusted Allah completely through a painful test and was honored with provision.'], lesson: 'Allah never abandons you.' },
+        { id: 'bukhari', name: 'Imam Al-Bukhari', category: 'Scholars', sub: 'Compiler of Sahih al-Bukhari', body: ['Traveled thousands of miles to verify authentic hadith with care and prayer.'], lesson: 'Excellence is built on patience and honesty.' },
+        { id: 'ibnsina', name: 'Ibn Sina', category: 'Scholars', sub: 'Pioneer of Medicine', body: ['Wrote The Canon of Medicine, studied across the world for centuries.'], lesson: 'Faith and curiosity walk together.' }
+      ];
+
+      const buddyPrompts = ['I feel anxious tonight', 'I missed my prayers today', 'Why do bad things happen?', 'I just feel tired'];
+
+      function getBuddyReply(raw) {
+        const t = raw.toLowerCase();
+        if (t.includes('why')) return 'In Islam, not every answer arrives tonight — sometimes Allah holds the "why" while carrying us through the "how". What feels hardest right now?';
+        if (t.includes('anxious') || t.includes('stress') || t.includes('overwhelm')) return 'Drop your shoulders and exhale slowly. You do not have to solve tomorrow tonight.';
+        if (t.includes('sad') || t.includes('cry') || t.includes('hurt')) return 'I am sorry your heart feels heavy. Even Prophet Yaqub (AS) cried deeply while still hoping in Allah.';
+        if (t.includes('prayer') || t.includes('salah') || t.includes('namaz') || t.includes('miss')) return 'Do not let guilt keep you from the next prayer — start fresh with one wudu and two rak\'at.';
+        if (t.includes('tired') || t.includes('exhaust') || t.includes('numb')) return 'Tonight does not need perfection — drink some water, rest, and let Allah handle the heavy lifting.';
+        if (t.includes('salam') || t.includes('hi') || t.includes('hey')) return 'Wa alaykum assalam! Glad you dropped in. How is your heart doing today?';
+        const replies = [
+          'I hear you. Want to unpack that a bit more?',
+          'That sounds like a lot to hold on your own. What part weighs most right now?',
+          'Take your time — no lectures here, just listening.'
+        ];
+        return replies[Math.floor(Math.random() * replies.length)];
+      }
+
+      let currentMood = 'sad';
+      let currentLetterIdx = 0;
+      let activeCategory = 'All';
+      let chronoOn = true;
+
+      function showWelcomeLetter(mood, step) {
+        const key = mood in lettersData ? mood : 'sad';
+        const list = lettersData[key];
+        currentMood = key;
+        currentLetterIdx = (currentLetterIdx + step + list.length) % list.length;
+        const item = list[currentLetterIdx];
+        document.getElementById('welcome-overlay').classList.remove('hidden');
+        document.getElementById('welcome-mood-view').classList.add('hidden');
+        document.getElementById('welcome-letter-view').classList.remove('hidden');
+        document.getElementById('welcome-letter-badge').textContent = moodMeta[key].emoji + ' ' + moodMeta[key].label;
+        document.getElementById('welcome-letter-counter').textContent = (currentLetterIdx + 1) + ' / ' + list.length;
+        document.getElementById('welcome-letter-title').textContent = item.title;
+        document.getElementById('welcome-letter-lines').innerHTML = item.lines.map(l => '<p>' + l + '</p>').join('');
+        const emojiEl = document.getElementById('navbar-mood-emoji');
+        const textEl = document.getElementById('navbar-mood-text');
+        if (emojiEl) emojiEl.textContent = moodMeta[key].emoji;
+        if (textEl) textEl.textContent = moodMeta[key].label.split(' ')[0];
+      }
+
+      function renderLettersGrid() {
+        const grid = document.getElementById('letters-grid');
+        if (!grid) return;
+        grid.innerHTML = Object.keys(moodMeta).map(key => {
+          const m = moodMeta[key];
+          return '<button type="button" data-action="welcome-mood" data-mood="' + key + '" class="text-left p-4 rounded-2xl bg-surface border border-emerald-deep/15 hover:border-emerald-deep hover:bg-sage/60 transition flex items-center gap-3">'
+            + '<span class="text-2xl">' + m.emoji + '</span>'
+            + '<span><strong class="block text-sm text-emerald-deep">' + m.label + '</strong><span class="block text-xs text-mutedtext">Tap to read letter</span></span>'
+            + '</button>';
+        }).join('');
+      }
+
+      function renderStories() {
+        const filters = document.getElementById('story-filter-pills');
+        const container = document.getElementById('story-names-pills');
+        const countEl = document.getElementById('story-index-count');
+        if (!filters || !container) return;
+
+        const categories = ['All', 'Prophets', 'Warriors & Leaders', 'Companions', 'Women of Legacy', 'Scholars'];
+        filters.innerHTML = categories.map(cat => {
+          const active = cat === activeCategory;
+          return '<button type="button" data-action="filter-story" data-cat="' + cat + '" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition '
+            + (active ? 'bg-emerald-deep text-cream border-emerald-deep' : 'bg-cream text-emerald-deep border-emerald-deep/15 hover:bg-sage')
+            + '">' + cat + '</button>';
+        }).join('');
+
+        const searchEl = document.getElementById('story-search-input');
+        const query = (searchEl ? searchEl.value : '').toLowerCase().trim();
+        let filtered = storiesData.filter(s => {
+          const matchCat = activeCategory === 'All' || s.category === activeCategory;
+          const matchQ = !query || s.name.toLowerCase().includes(query) || s.sub.toLowerCase().includes(query) || s.category.toLowerCase().includes(query);
+          return matchCat && matchQ;
+        });
+
+        if (!chronoOn && activeCategory === 'Prophets') {
+          filtered = filtered.slice().sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        if (countEl) countEl.textContent = 'Showing ' + filtered.length + ' of ' + storiesData.length + ' stories';
+        container.innerHTML = filtered.length
+          ? filtered.map(s => '<button type="button" data-action="open-story" data-id="' + s.id + '" class="px-3.5 py-2 rounded-full bg-cream border border-emerald-deep/15 hover:border-emerald-deep hover:bg-sage text-xs font-semibold text-emerald-deep transition">' + s.name + '</button>').join('')
+          : '<p class="text-sm text-mutedtext py-2">No matching story found.</p>';
+      }
+
+      function initBuddyChat() {
+        const promptsEl = document.getElementById('buddy-prompts');
+        const thread = document.getElementById('buddy-thread');
+        if (promptsEl) {
+          promptsEl.innerHTML = buddyPrompts.map(p => '<button type="button" data-action="buddy-quick" data-text="' + p + '" class="px-3 py-1.5 rounded-full bg-sage text-emerald-deep text-xs font-semibold hover:bg-gold-soft transition">' + p + '</button>').join('');
+        }
+        if (thread) {
+          thread.innerHTML = '<div class="p-3 rounded-2xl bg-sage text-sm text-emerald-deep max-w-[85%]">Assalamu alaykum! What is on your mind today? No judgment, no lectures.</div>';
+        }
+      }
+
+      function sendBuddyMessage(text) {
+        const thread = document.getElementById('buddy-thread');
+        if (!thread) return;
+        const safe = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        thread.innerHTML += '<div class="p-3 rounded-2xl bg-surface border border-emerald-deep/10 text-sm ml-auto max-w-[85%] text-right">' + safe + '</div>';
+        thread.innerHTML += '<div class="p-3 rounded-2xl bg-sage text-sm text-emerald-deep max-w-[85%]">' + getBuddyReply(text) + '</div>';
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      document.addEventListener('click', function (e) {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === 'skip-welcome') {
+          document.getElementById('welcome-overlay').classList.add('hidden');
+        } else if (action === 'open-welcome') {
+          document.getElementById('welcome-overlay').classList.remove('hidden');
+          document.getElementById('welcome-mood-view').classList.remove('hidden');
+          document.getElementById('welcome-letter-view').classList.add('hidden');
+        } else if (action === 'welcome-mood') {
+          currentLetterIdx = 0;
+          showWelcomeLetter(el.dataset.mood || 'sad', 0);
+        } else if (action === 'welcome-next') {
+          showWelcomeLetter(currentMood, 1);
+        } else if (action === 'welcome-back') {
+          document.getElementById('welcome-letter-view').classList.add('hidden');
+          document.getElementById('welcome-mood-view').classList.remove('hidden');
+        } else if (action === 'reset-rotation') {
+          currentLetterIdx = 0;
+          showWelcomeLetter('sad', 0);
+        } else if (action === 'filter-story') {
+          activeCategory = el.dataset.cat;
+          renderStories();
+        } else if (action === 'toggle-chrono') {
+          chronoOn = !chronoOn;
+          const btn = document.getElementById('story-chrono-btn');
+          if (btn) btn.textContent = 'Chronological Prophets: ' + (chronoOn ? 'ON' : 'OFF');
+          renderStories();
+        } else if (action === 'open-story') {
+          const s = storiesData.find(x => x.id === el.dataset.id);
+          const modal = document.getElementById('story-modal');
+          if (!s || !modal) return;
+          document.getElementById('story-modal-cat').textContent = s.category;
+          document.getElementById('story-modal-title').textContent = s.name;
+          document.getElementById('story-modal-sub').textContent = s.sub;
+          document.getElementById('story-modal-body').innerHTML = s.body.map(p => '<p>' + p + '</p>').join('');
+          document.getElementById('story-modal-lesson').textContent = s.lesson;
+          modal.classList.remove('hidden');
+        } else if (action === 'close-story-modal') {
+          const modal = document.getElementById('story-modal');
+          if (modal) modal.classList.add('hidden');
+        } else if (action === 'toggle-mobile-menu') {
+          document.getElementById('mobile-menu').classList.toggle('hidden');
+        } else if (action === 'close-mobile-menu') {
+          document.getElementById('mobile-menu').classList.add('hidden');
+        } else if (action === 'buddy-quick') {
+          sendBuddyMessage(el.dataset.text);
+        }
+      });
+
+      const searchInput = document.getElementById('story-search-input');
+      if (searchInput) searchInput.addEventListener('input', renderStories);
+
+      const chatForm = document.getElementById('buddy-chat-form');
+      if (chatForm) {
+        chatForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('buddy-chat-input');
+          if (!input) return;
+          const text = input.value.trim();
+          if (!text) return;
+          sendBuddyMessage(text);
+          input.value = '';
+        });
+      }
+
+      renderLettersGrid();
+      renderStories();
+      initBuddyChat();
+    })();
   </script>
 </body>
 </html>
