@@ -373,3 +373,116 @@
         <div id="buddy-thread" class="bg-cream rounded-2xl p-4 border border-emerald-deep/10 h-60 overflow-y-auto space-y-2.5 mb-3"></div>
         <form id="buddy-chat-form" class="flex items-center gap-2">
           <input id="buddy-chat-input" type="text" required placeholder="Type what is on your mind..." class="flex-1 px-4 py-3 rounded-2xl bg-cream border border-emerald-deep/15 text-sm focus:outline-none focus:border-emerald-d
+            deep" />
+          <button type="submit" class="px-5 py-3 rounded-2xl bg-emerald-deep text-cream text-sm font-semibold">
+            Send
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const reminders = {
+        sad: [
+          ['Rotating Letter 1', 'Heavy days do not mean you are failing.'],
+          ['Rotating Letter 2', 'Let the disappointment sit without judging yourself for it.']
+        ],
+        anxious: [
+          ['Slow Down', 'Inhale for 4 seconds, hold for 4, exhale for 6.'],
+          ['One Thing', 'You only need to answer the next small step in front of you.']
+        ],
+        numb: [
+          ['Flatness Is Okay', 'Numbness is often your mind protecting you from overload.'],
+          ['Gentle Anchor', 'Drink a glass of water and unclench your jaw.']
+        ],
+        something: [
+          ['Sudden Shock', 'You do not have to figure out the whole meaning tonight.'],
+          ['Steady Ground', 'Take five quiet minutes before reacting.']
+        ],
+        happy: [
+          ['Anchor in Shukr', 'Pause and name one small blessing from today.'],
+          ['Keep It Light', 'Let this calm settle without rushing to lose it.']
+        ],
+        scrolling: [
+          ['Feed Pause', 'Your brain does not need another tab right now.'],
+          ['Step Back', 'Close the screen for two minutes or read a letter.']
+        ]
+      };
+
+      let currentMood = 'sad';
+      let currentIdx = 0;
+
+      function showLetter(mood, step) {
+        const list = reminders[mood] || reminders.sad;
+        currentMood = mood in reminders ? mood : 'sad';
+        currentIdx = (currentIdx + step + list.length) % list.length;
+
+        const overlay = document.getElementById('welcome-overlay');
+        const moodView = document.getElementById('welcome-mood-view');
+        const letterView = document.getElementById('welcome-letter-view');
+        const badge = document.getElementById('welcome-letter-badge');
+        const counter = document.getElementById('welcome-letter-counter');
+        const title = document.getElementById('welcome-letter-title');
+        const lines = document.getElementById('welcome-letter-lines');
+
+        if (overlay) overlay.classList.remove('hidden');
+        if (moodView) moodView.classList.add('hidden');
+        if (letterView) letterView.classList.remove('hidden');
+        if (badge) badge.textContent = currentMood.toUpperCase();
+        if (counter) counter.textContent = (currentIdx + 1) + ' / ' + list.length;
+        if (title) title.textContent = list[currentIdx][0];
+        if (lines) lines.innerHTML = '<p>' + list[currentIdx][1] + '</p>';
+      }
+
+      document.addEventListener('click', function (e) {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+
+        const action = el.dataset.action;
+        const overlay = document.getElementById('welcome-overlay');
+        const moodView = document.getElementById('welcome-mood-view');
+        const letterView = document.getElementById('welcome-letter-view');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (action === 'skip-welcome' && overlay) {
+          overlay.classList.add('hidden');
+        } else if (action === 'open-welcome' && overlay) {
+          overlay.classList.remove('hidden');
+          if (moodView) moodView.classList.remove('hidden');
+          if (letterView) letterView.classList.add('hidden');
+        } else if (action === 'welcome-mood') {
+          currentIdx = 0;
+          showLetter(el.dataset.mood || 'sad', 0);
+        } else if (action === 'welcome-next') {
+          showLetter(currentMood, 1);
+        } else if (action === 'welcome-back' && moodView && letterView) {
+          letterView.classList.add('hidden');
+          moodView.classList.remove('hidden');
+        } else if (action === 'toggle-mobile-menu' && mobileMenu) {
+          mobileMenu.classList.toggle('hidden');
+        } else if (action === 'close-mobile-menu' && mobileMenu) {
+          mobileMenu.classList.add('hidden');
+        }
+      });
+
+      const chatForm = document.getElementById('buddy-chat-form');
+      const chatInput = document.getElementById('buddy-chat-input');
+      const chatThread = document.getElementById('buddy-thread');
+      if (chatForm && chatInput && chatThread) {
+        chatForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const text = chatInput.value.trim();
+          if (!text) return;
+          chatThread.innerHTML += '<div class="p-2.5 rounded-xl bg-surface text-sm">' + text.replace(/</g, '&lt;') + '</div>';
+          chatThread.innerHTML += '<div class="p-2.5 rounded-xl bg-sage text-sm text-emerald-deep">I hear you. Take it one breath at a time.</div>';
+          chatInput.value = '';
+          chatThread.scrollTop = chatThread.scrollHeight;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
