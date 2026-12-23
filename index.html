@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SakinahSpace — A Safe Space for Your Heart &amp; Mind</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: '#FAF7F2',
+              surface: '#FFFFFF',
+              emerald: {
+                deep: '#144332',
+                mid: '#235E49',
+              },
+              sage: '#E7EFEA',
+              gold: {
+                muted: '#C59B4E',
+                soft: '#F8F1E3',
+                dark: '#9C742C',
+              },
+              charcoal: '#242926',
+              mutedtext: '#58615B',
+            },
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+              serif: ['"Lora"', 'Georgia', 'Cambria', 'serif'],
+            },
+          },
+        },
+      };
+    }
+  </script>
+  <style>
+    /* Safe fallback styling so layout stays crisp even if CDN styling is delayed */
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --emerald-deep: #144332;
+      --emerald-mid: #235E49;
+      --sage: #E7EFEA;
+      --gold-muted: #C59B4E;
+      --gold-soft: #F8F1E3;
+      --charcoal: #242926;
+      --muted-text: #58615B;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-cream);
+      color: var(--charcoal);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-serif { font-family: "Lora", Georgia, Cambria, serif; }
+    .bg-cream { background-color: var(--bg-cream); }
+    .bg-surface { background-color: var(--bg-surface); }
+    .bg-emerald-deep { background-color: var(--emerald-deep); }
+    .bg-emerald-mid { background-color: var(--emerald-mid); }
+    .bg-sage { background-color: var(--sage); }
+    .bg-gold-soft { background-color: var(--gold-soft); }
+    .text-emerald-deep { color: var(--emerald-deep); }
+    .text-emerald-mid { color: var(--emerald-mid); }
+    .text-gold-dark { color: var(--gold-dark); }
+    .text-charcoal { color: var(--charcoal); }
+    .text-mutedtext { color: var(--muted-text); }
+    .text-cream { color: var(--bg-cream); }
+    .border-emerald-deep { border-color: var(--emerald-deep); }
+
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+
+    @keyframes breathePulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.78; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    .breath-ring { animation: breathePulse 8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-cream text-charcoal">
+
+  <!-- =================================================================
+       1. INSTANT MOBILE-SAFE WELCOME CHECK-IN OVERLAY
+  ================================================================== -->
+  <div
+    id="welcome-overlay"
+    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-emerald-deep/70"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcome-heading"
+  >
+    <div class="w-full max-w-2xl bg-cream rounded-3xl shadow-2xl border border-emerald-deep/15 overflow-hidden max-h-[88dvh] overflow-y-auto fade-in">
+      <!-- Mood Grid View -->
+      <div id="welcome-mood-view" class="p-5 sm:p-8">
+        <div class="text-center mb-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-soft border border-gold-muted/40 text-emerald-deep text-xs font-semibold mb-3">
+            <span class="w-2 h-2 rounded-full bg-gold-muted"></span>
+            Welcome to SakinahSpace
+          </div>
+          <h2 id="welcome-heading" class="font-serif text-2xl sm:text-4xl font-semibold text-emerald-deep leading-tight">
+            Hey, before you scroll anywhere...
+          </h2>
+          <p class="text-sm text-mutedtext mt-2 max-w-md mx-auto">
+            How is your heart feeling today? Reminders rotate automatically so repeat visits stay fresh.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+          <button type="button" data-action="welcome-mood" data-mood="sad" class="text-left p-3.5 rounded-2xl bg-surface border border-emerald-deep/15 hover:border-emerald-deep hover:bg-sage/60 transition flex items-center gap-3">
+            <span class="text-2xl shrink-0">😔</span>
+            <span>
+              <strong class="block text-sm text-emerald-deep">Sad / Disappointed</strong>
+              <span class="block text-xs text-mutedtext">Rotating 6-line buddy letter</span>
+            </span>
+          </button>
+
+          <button type="button" data-action="welcome-mood" data-mood="anxious" class="text-left p-3.5 rounded-2xl bg-surface border border-emerald-deep/15 hover:border-emerald-deep hover:bg-sage/60 transition flex items-center gap-3">
+            <span class="text-2xl shrink-0">😰</span>
+            <span>
+              <strong class="block text-sm text-emerald-deep">Anxious / Overwhelmed</strong>
+              <span class="block text-xs text-mutedtext">Slow down and breathe</span>
+            </span>
+          </button>
+
+          <button type="button" data-action="welcome-mood" data-mood="numb" class="text-left p-3.5 rounded-2xl bg-surface border border-emerald-deep/15 hover:border-emerald-deep hover:bg-sage/60 transition flex items-center gap-3">
+            <span class="text-2xl shrink-0">😶</span>
+            <span>
+              <strong class="block text-sm text-emerald-deep">Feeling Numb</strong>
+              <span class="block text-xs text-mutedtext">When everything feels flat</span>
+            </span>
+          </button>
+
+          <button type="button" data-action="welcome-mood" data-mood="something" class="text-left p-3.5 rounded-2xl bg-surface border border-emerald-deep/15 hover:border-emerald-deep hover:bg-sage/60 transition flex items-center gap-3">
+            <span class="text-2xl shrink-0">💔</span>
+            <span>
+              <strong class="block text-sm text-emerald-deep">Something Happened</strong>
+              <span class="block text-xs text-mutedtext">A sudden shock or letdown</span>
+            </span>
+          </button>
+
+          <button type="button" data-action="welcome-mood" data-mood="happy" class="text-left p-3.5 rounded-2xl bg-surface border border-emerald-deep/15 hover:border-emerald-deep hover:bg-sage/60 transition flex items-center gap-3">
+            <span class="text-2xl shrink-0">😊</span>
+            <span>
+              <strong class="block text-sm text-emerald-deep">Happy / Grateful</strong>
+              <span class="block text-xs text-mutedtext">Anchor your peace in shukr</span>
+            </span>
+          </button>
+
+          <button type="button" data-action="welcome-mood" data-mood="scrolling" class="text-left p-3.5 rounded-2xl bg-surface border border-emerald-deep/15 hover:border-emerald-deep hover:bg-sage/60 transition flex items-center gap-3">
+            <span class="text-2xl shrink-0">📱</span>
+            <span>
+              <strong class="block text-sm text-emerald-deep">Just Scrolling</strong>
+              <span class="block text-xs text-mutedtext">Quiet pause from the feed</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-emerald-deep/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span id="rotation-status-text" class="text-xs text-mutedtext">Smart rotation active</span>
+          <button
+            type="button"
+            data-action="skip-welcome"
+            class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold bg-sage text-emerald-deep border border-emerald-deep/20 hover:bg-gold-soft transition"
+          >
+            Skip for now -&gt;
+          </button>
+        </div>
+      </div>
+
+      <!-- Buddy Letter View -->
+      <div id="welcome-letter-view" class="hidden p-5 sm:p-8 fade-in">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span id="welcome-letter-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sage text-emerald-deep text-xs font-semibold"></span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-action="welcome-next" class="text-xs font-semibold text-emerald-deep bg-gold-soft px-3 py-1.5 rounded-full border border-gold-muted/40">
+              Next Reminder
+            </button>
+            <button type="button" data-action="skip-welcome" class="text-xs font-semibold text-mutedtext underline underline-offset-4 px-2 py-1">
+              Skip for now
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-surface rounded-2xl p-5 sm:p-6 border border-emerald-deep/15">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 id="welcome-letter-title" class="font-serif text-xl sm:text-2xl font-semibold text-emerald-deep"></h3>
+            <span id="welcome-letter-counter" class="text-xs font-semibold text-gold-dark shrink-0"></span>
+          </div>
+          <div id="welcome-letter-lines" class="font-serif text-sm sm:text-base text-charcoal leading-relaxed space-y-2"></div>
+          <p class="font-serif italic text-sm text-emerald-deep mt-4 pt-3 border-t border-emerald-deep/10">
+            -- Always cheering for you, SakinahSpace
+          </p>
+        </div>
+
+        <div class="mt-5 flex flex-col sm:flex-row gap-3">
+          <button type="button" data-action="skip-welcome" class="flex-1 px-6 py-3 rounded-2xl bg-emerald-deep text-cream text-sm font-semibold hover:bg-emerald-mid transition">
+            Continue to SakinahSpace
+          </button>
+          <button type="button" data-action="welcome-back" class="px-5 py-3 rounded-2xl bg-surface text-emerald-deep text-sm font-semibold border border-emerald-deep/20 hover:bg-sage transition">
+            Pick another mood
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       STICKY NAVBAR
+  ================================================================== -->
+  <header class="sticky top-0 z-30 bg-cream/95 border-b border-emerald-deep/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#top" class="flex items-center gap-2 shrink-0">
+        <span class="w-9 h-9 rounded-2xl bg-emerald-deep text-cream flex items-center justify-center font-serif font-semibold">S</span>
+        <span class="font-serif text-lg sm:text-xl font-semibold text-emerald-deep">
+          Sakinah<span class="text-gold-dark font-normal">Space</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-mutedtext">
+        <a href="#letters" class="hover:text-emerald-deep">Letters</a>
+        <a href="#stories" class="hover:text-emerald-deep">Stories</a>
+        <a href="#buddy-chat" class="hover:text-emerald-deep">Buddy</a>
+        <a href="#doubts" class="hover:text-emerald-deep">Doubts</a>
+        <a href="#simulator" class="hover:text-emerald-deep">Simulator</a>
+        <a href="#reset" class="hover:text-emerald-deep">Reset</a>
+        <a href="#ask" class="hover:text-emerald-deep">Doubt-Box</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a
+          href="https://www.instagram.com/religiousslave?hvrq=MWlncHBxNDMxMnJ2Yg=="
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden md:inline-flex items-center px-3 py-1.5 rounded-full bg-gold-soft border border-gold-muted/40 text-emerald-deep text-xs font-semibold hover:bg-sage transition"
+        >
+          @religiousslave
+        </a>
+        <button type="button" data-action="open-welcome" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sage border border-emerald-deep/15 text-emerald-deep text-xs font-semibold">
+          <span id="navbar-mood-emoji">🤍</span>
+          <span id="navbar-mood-text">Check in</span>
+        </button>
+        <button type="button" data-action="open-day-drawer" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-full bg-emerald-deep text-cream text-xs font-semibold hover:bg-emerald-mid transition">
+          Tell me about your day
+        </button>
+        <button type="button" data-action="toggle-mobile-menu" class="lg:hidden px-3 py-2 rounded-xl bg-sage text-emerald-deep text-xs font-semibold">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-cream border-b border-emerald-deep/10 px-4 py-3 space-y-1.5">
+      <a href="#letters" data-action="close-mobile-menu" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sage">Letters (Headings)</a>
+      <a href="#stories" data-action="close-mobile-menu" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sage">Nighttime Stories &amp; Legacy</a>
+      <a href="#buddy-chat" data-action="close-mobile-menu" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sage">Talk to Your Buddy</a>
+      <a href="#doubts" data-action="close-mobile-menu" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sage">Doubt Map</a>
+      <a href="#simulator" data-action="close-mobile-menu" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sage">Real Talk Simulator</a>
+      <a href="#reset" data-action="close-mobile-menu" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sage">15-Minute Iman Reset</a>
+      <a href="#ask" data-action="close-mobile-menu" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sage">Anonymous Doubt-Box</a>
+      <a
+        href="https://www.instagram.com/religiousslave?hvrq=MWlncHBxNDMxMnJ2Yg=="
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block px-3 py-2 rounded-xl text-sm font-semibold text-emerald-deep bg-gold-soft/80 border border-gold-muted/30"
+      >
+        Connect on Instagram (@religiousslave)
+      </a>
+      <button type="button" data-action="open-day-drawer" class="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-emerald-deep bg-sage">
+        Tell me about your day -&gt;
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Side Trigger for "Tell me about your day" -->
+  <button
+    type="button"
+    data-action="open-day-drawer"
+    class="fixed right-0 top-1/2 -translate-y-1/2 z-30 bg-emerald-deep text-cream px-2.5 py-3.5 rounded-l-2xl shadow-lg border border-cream/20 hover:bg-emerald-mid transition flex flex-col items-center gap-1 text-[11px] font-semibold"
+  >
+    <span>📖</span>
+    <span style="writing-mode: vertical-rl; transform: rotate(180deg);">My Day</span>
+  </button>
+
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pb-16">
+    <!-- Hero -->
+    <section class="pt-10 pb-8 sm:pt-14 text-center max-w-2xl mx-auto">
+      <p class="text-xs font-bold uppercase tracking-widest text-gold-dark mb-2">Safe Space for Muslim Youth</p>
+      <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-emerald-deep leading-tight">
+        Breathe first. Ask anything later.
+      </h1>
+      <p class="text-sm sm:text-base text-mutedtext mt-3">
+        A quiet corner for doubts, heavy days, nighttime legacies, and honest conversations—free from lectures.
+      </p>
+    </section>
+
+    <!-- 2. Main Panel Mood Headings (Clickable Only) -->
+    <section id="letters" class="py-10 border-t border-emerald-deep/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Letters for Heavy Hearts</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-emerald-deep mt-1">
+            Pick a mood heading to read a fresh letter.
+          </h2>
+        </div>
+        <button type="button" data-action="reset-rotation" class="text-xs font-semibold text-emerald-deep bg-sage hover:bg-gold-soft px-3.5 py-2 rounded-full border border-emerald-deep/15 self-start sm:self-auto">
+          Reset Rotation Queue
+        </button>
+      </div>
+      <div id="letters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- 3. Nighttime Stories & Legacy -->
+    <section id="stories" class="py-10 border-t border-emerald-deep/10">
+      <div class="max-w-2xl mb-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Nighttime Stories &amp; Legacy</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-emerald-deep mt-1">
+          Names and legacies to wind down with.
+        </h2>
+        <p class="text-sm text-mutedtext mt-1">
+          Tap a category to open the story list, or tap a name directly. Scenic, non-figurative SVG art only.
+        </p>
+      </div>
+
+      <div id="story-categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-4"></div>
+
+      <div class="bg-surface rounded-3xl p-4 sm:p-5 border border-emerald-deep/15 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center justify-between">
+          <input
+            id="story-search-input"
+            type="search"
+            placeholder="Search all 25 Prophets or 35+ figures (Salahuddin, Khalid, Ertugrul, Khadijah)..."
+            class="flex-1 px-4 py-2.5 rounded-2xl bg-cream border border-emerald-deep/15 text-sm text-charcoal focus:outline-none focus:border-emerald-deep"
+          />
+          <button type="button" data-action="toggle-chrono" id="story-chrono-btn" class="px-4 py-2.5 rounded-2xl bg-sage border border-emerald-deep/15 text-xs font-semibold text-emerald-deep shrink-0">
+            Chronological Prophets: ON
+          </button>
+        </div>
+        <div id="story-filter-pills" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex items-center justify-between text-[11px] text-mutedtext">
+          <span id="story-index-count">Loading archive...</span>
+          <span>Zero human portraits</span>
+        </div>
+        <div id="story-names-pills" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- 5. Talk to Your Buddy Chat -->
+    <section id="buddy-chat" class="py-10 border-t border-emerald-deep/10">
+      <div class="bg-surface rounded-3xl p-5 sm:p-8 border border-emerald-deep/15">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Judgment-Free Chat</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-emerald-deep mt-1">Talk to Your Buddy</h2>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage text-emerald-deep text-xs font-semibold self-start sm:self-auto">
+            Buddy online
+          </span>
+        </div>
+        <div id="buddy-prompts" class="flex flex-wrap gap-2 mb-3"></div>
+        <div id="buddy-thread" class="bg-cream rounded-2xl p-4 border border-emerald-deep/10 h-60 overflow-y-auto space-y-2.5 mb-3"></div>
+        <form id="buddy-chat-form" class="flex items-center gap-2">
+          <input id="buddy-chat-input" type="text" required placeholder="Type what is on your mind..." class="flex-1 px-4 py-3 rounded-2xl bg-cream border border-emerald-deep/15 text-sm focus:outline-none focus:border-emerald-d
