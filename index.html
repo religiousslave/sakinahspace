@@ -803,6 +803,42 @@
       renderStories();
       initBuddyChat();
     })();
+    <script>
+    (function () {
+      var overlay = document.getElementById('welcome-overlay');
+      var moodView = document.getElementById('welcome-mood-view');
+      var letterView = document.getElementById('welcome-letter-view');
+
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-action], button, a');
+        if (!el) return;
+
+        var action = el.getAttribute('data-action') || '';
+        var text = (el.textContent || '').toLowerCase();
+
+        if (action === 'skip-welcome' || text.indexOf('skip') !== -1) {
+          if (overlay) overlay.classList.add('hidden');
+          return;
+        }
+
+        if (action === 'open-welcome' || action === 'welcome-back') {
+          if (overlay) overlay.classList.remove('hidden');
+          if (moodView) moodView.classList.remove('hidden');
+          if (letterView) letterView.classList.add('hidden');
+          return;
+        }
+
+        if (action === 'welcome-mood' || el.closest('#welcome-mood-view')) {
+          if (overlay) overlay.classList.remove('hidden');
+          if (moodView) moodView.classList.add('hidden');
+          if (letterView) letterView.classList.remove('hidden');
+          var title = document.getElementById('welcome-letter-title');
+          var lines = document.getElementById('welcome-letter-lines');
+          if (title) title.textContent = 'Take a breath';
+          if (lines) lines.innerHTML = '<p>Allah sees what you are carrying tonight. Rest your shoulders and take this one step at a time.</p>';
+        }
+      });
+    })();
   </script>
 </body>
 </html>
